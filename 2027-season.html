@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Formula 1 race schedules, next race details, and driver and team standings for the 2026 and 2027 seasons."
+    />
+    <title>2027 Season | F1 Info</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="data.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body data-season="2027" data-page="season">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="F1 Info home"
+          ><span class="brand-mark">F1</span> INFO</a
+        >
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html">Overview</a
+          ><a href="current-season.html">Current Season</a
+          ><a href="2027-season.html" aria-current="page">2027 Season</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <div class="page-heading">
+        <p class="eyebrow">Race calendar &amp; championship</p>
+        <h1>2027 Season</h1>
+        <nav class="section-nav" aria-label="On this page">
+          <a href="#standings">Standings</a
+          ><a href="#calendar">Race calendar</a>
+        </nav>
+      </div>
+      <noscript
+        ><style>
+          .next-race,
+          .section {
+            display: none;
+          }
+        </style>
+        <div class="notice">
+          Enable JavaScript to display race cards and standings. You can still
+          navigate between seasons and view the
+          <a href="https://www.formula1.com/en/racing/2027"
+            >official 2027 calendar</a
+          >
+          and
+          <a href="https://www.formula1.com/en/results/2027/drivers"
+            >official standings</a
+          >.
+        </div></noscript
+      >
+      <section class="next-race" id="next-race" aria-label="Next race">
+        <p>Loading next race…</p>
+      </section>
+
+      <section id="standings" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">2027 Championship</p>
+            <h2>Standings</h2>
+          </div>
+          <button type="button" id="refresh-button" class="button">
+            Refresh standings
+          </button>
+        </div>
+        <div class="data-note">
+          <span id="data-status" role="status">Loading standings…</span
+          ><span>Names and images are placeholders.</span>
+        </div>
+        <div id="standings-content"></div>
+        <p class="source-note">
+          Results:
+          <a href="https://github.com/jolpica/jolpica-f1">Jolpica F1</a>. Checks
+          for updates every 5 minutes while this page is visible.
+        </p>
+      </section>
+      <section id="calendar" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">2027 Season</p>
+            <h2>Race calendar</h2>
+          </div>
+          <div class="timezone-control">
+            <label for="timezone">Race times</label
+            ><select id="timezone">
+              <option value="UTC">UTC</option>
+              <option value="local">My time zone</option>
+            </select>
+          </div>
+        </div>
+        <div class="calendar-tools">
+          <div class="filter-buttons" role="group" aria-label="Filter races">
+            <button type="button" data-filter="all" aria-pressed="true">
+              All races</button
+            ><button type="button" data-filter="upcoming" aria-pressed="false">
+              Upcoming</button
+            ><button type="button" data-filter="past" aria-pressed="false">
+              Past
+            </button>
+          </div>
+          <label class="search-label"
+            >Find a race<input
+              id="race-search"
+              type="search"
+              placeholder="Search race or circuit"
+          /></label>
+        </div>
+        <p id="calendar-count" class="source-note" role="status"></p>
+        <div id="race-grid" class="race-grid"></div>
+        <p class="source-note">
+          Calendar checked 29 November 2026.
+          <a href="https://www.formula1.com/en/racing/2027"
+            >Official 2027 calendar</a
+          >. TBC means the start time has not been verified; its date is shown
+          in circuit local time.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">F1</span> INFO</a
+        >
+        <p>Web Development Class Project · Unofficial F1 information website</p>
+        <a href="#main">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>
