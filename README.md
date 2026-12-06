@@ -62,7 +62,7 @@ Edit `drivers` and `teams` near the top of **`data.js`**. Each object has a stab
 3. Replace the placeholder `name` when ready.
 4. Put team logos in `assets/teams/` and update the corresponding team objects in the same way.
 
-**Keep the IDs unchanged when editing display names.** IDs match live results to the correct row even when rankings change. Do not name or map images by championship position. Use consistent portrait crops and transparent team logos when available. Missing images fall back to a bundled placeholder.
+**Keep the IDs unchanged when editing display names.** IDs match live results to the correct row even when rankings change. Do not name or map images by championship position. Driver photos use `object-position: center top` in `style.css` so full-height photos show the face and shoulders in the square thumbnail. Team logos remain centered and use `object-fit: contain`. Missing images fall back to a bundled placeholder.
 
 The shared roster currently uses 2026 API IDs with placeholder display names on both seasons. It is **not a confirmed 2027 lineup**. Update the roster mappings when the 2027 lineup is verified. A future lineup change may require separate per-season rosters. Extra API participants are shown separately so their results are not silently discarded.
 
@@ -70,7 +70,7 @@ The shared roster currently uses 2026 API IDs with placeholder display names on 
 
 Find the desired race in `seasons["2026"]` or `seasons["2027"]` in `data.js`. Change its `image` to a local file, such as `assets/tracks/yas-marina.svg`. The home panel and race card use the same path. Update both season entries when the same circuit appears twice. The generic image is an image-slot symbol, not an invented circuit outline.
 
-Each race includes `round`, `name`, `circuit`, `location`, `date`, `time`, `image`, and `id`.
+Each race includes `round`, `name`, `circuit`, `location`, `countryCode`, `country`, `date`, `time`, `image`, and `id`.
 
 - **Known time:** store a UTC date and time, for example `"date": "2026-12-06", "time": "13:00:00Z"`. Conversion to the visitor's zone is automatic.
 - **Unverified time:** use `"time": null` and the circuit-local race date. The page displays **Start time TBC** and does not invent a countdown.
@@ -78,6 +78,8 @@ Each race includes `round`, `name`, `circuit`, `location`, `date`, `time`, `imag
 - Calendars are bundled data, not an automatically synchronized calendar feed. Check the official schedule and edit this file when dates change.
 
 The current page is deliberately pinned to **2026**, the current season when this project was created on 29 November 2026. It does not silently roll over in January. To add another year, copy a season page, update its title/body attributes and text, add its calendar in `data.js`, and update navigation and the roster/snapshot handling in `script.js`.
+
+Each race also has a `countryCode` (lowercase ISO two-letter code) and a `country` label. Flags are bundled in `assets/flags/`, sourced from [FlagCDN](https://flagcdn.com/), and appear in both the next-race panel and calendar cards. When adding a country, add its SVG and both fields.
 
 ## Automatic standings updates
 
@@ -88,11 +90,13 @@ https://api.jolpi.ca/ergast/f1/2026/driverStandings/?limit=100
 https://api.jolpi.ca/ergast/f1/2026/constructorStandings/?limit=100
 ```
 
-The year comes from the page. **Refresh standings** requests another update, with a 30-second cooldown. Requests time out after 12 seconds. Both tables must contain the requested season and matching rounds before either replaces the displayed results. An older round cannot replace a newer round.
+The year comes from the page. **Refresh standings** requests another update, with a 30-second cooldown. Requests time out after 12 seconds. Fetches bypass the browser HTTP cache (`cache: "no-store"`); the provider can still cache its responses. Both tables must contain the requested season, valid rows, and matching rounds before either replaces the displayed results. An older round cannot replace a newer round.
 
-These are published championship standings, not live lap timing. Results become available according to the provider's update schedule. Displayed names and images stay as editable placeholders; ranks, points, and wins come from the provider.
+These are published championship standings, not live lap timing. Results become available according to the provider's update schedule. Displayed names and images stay editable; ranks, points, and wins come from the provider. The status names the included round and race. If a later scheduled race started more than three hours ago, it says that the site is awaiting that round from Jolpica; this is a publication hint, not live confirmation that the race finished. Links to the official driver and team standings are provided because provider corrections can lag.
 
-A real **29 November 2026, round 22** snapshot is bundled for presentation reliability. The status distinguishes saved results, successfully fetched results, and failed updates. A failure retains the last usable results; refreshing the entire page restores the bundled snapshot until another fetch succeeds. API availability, browser CORS rules, rate limits, and connectivity can affect updates. There is no background server or stored account data.
+A **6 December 2026, round 23 (Abu Dhabi)** Jolpica snapshot is bundled for presentation reliability. The status distinguishes saved results, successfully fetched results, and failed updates. Successful paired updates are saved in `localStorage` separately for each season and reused on reload after validation. A failure retains the last usable results. If browser storage is unavailable, live updates still work and the bundled snapshot remains the reload fallback. API availability, browser CORS rules, rate limits, and connectivity can affect updates. There is no background server or stored account data.
+
+At the 6 December check, Jolpica and Formula 1 both included Abu Dhabi, but differed on Russell/Norris points and Mercedes/McLaren totals (and consequently third/fourth constructor places). This site consistently shows the Jolpica pair rather than mixing providers. Consult the linked official tables for final classifications.
 
 The 2026 response includes 25 classified drivers because substitutes participated. The requested 22 main entries remain in the main table; three additional entries are in an expandable section. Official positions are retained, so the main table can have gaps in position numbers. A driver who represented multiple teams lists all of those teams; the app does not guess which is current from the API array order. Team points come from constructor standings and are not calculated by adding the two current drivers.
 
@@ -100,7 +104,7 @@ The 2026 response includes 25 classified drivers because substitutes participate
 
 ## Sources
 
-Data checked on **29 November 2026**:
+Calendar data checked on **29 November 2026**; the standings snapshot was refreshed from Jolpica on **6 December 2026**:
 
 - [Official 2026 calendar](https://www.formula1.com/en/racing/2026): 23 rounds at the time of checking.
 - [Official 2027 calendar](https://www.formula1.com/en/racing/2027): 24 rounds. Start times remain TBC in this project.
@@ -113,6 +117,8 @@ Las Vegas illustrates a time-zone date difference: the 2026 race is on 22 Novemb
 The included SVG placeholders were created for this project. Record the source and usage permission for any photos, logos, or circuit maps you add. This is an unofficial student project, not a Formula 1 product.
 
 ## Presentation walkthrough
+
+Verification on 6 December: JavaScript syntax checks and 20 data/rendering/update checks passed, including offline fallback, cached reloads, blocked storage, mismatched rounds, invalid responses, and local image/flag paths. Live Jolpica requests returned round 23 for both tables and permitted cross-origin browser requests. Browser visual verification was unavailable in this session.
 
 1. **Purpose:** show a simple place to find the next race, season calendar, and standings.
 2. **Home:** explain why the next race appears first and demonstrate the countdown.

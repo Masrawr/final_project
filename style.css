@@ -393,6 +393,8 @@ td:last-child {
   height: 38px;
   border-radius: 4px;
   object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
 }
 .identity strong {
   display: block;
@@ -400,6 +402,21 @@ td:last-child {
 }
 .team-identity img {
   object-fit: contain;
+  object-position: center;
+}
+.race-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.country-flag {
+  width: 28px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 .identity small {
   display: block;

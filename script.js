@@ -9,9 +9,10 @@ let raceFilter = "all";
 let standingsView = "drivers";
 let isRefreshing = false;
 let lastRefresh = 0;
-let results = season === 2026 ? F1_DATA.snapshot : null;
+const storageKey = `f1-standings-${season}`;
+let results = savedStandings();
 let statusMessage = results
-  ? `Saved results · Round ${results.round} · Checked ${results.checked}`
+  ? standingsStatus("Saved Jolpica results")
   : "Season has not started · No championship positions yet";
 
 const byId = (id) => document.getElementById(id);
@@ -36,12 +37,21 @@ function imageMarkup(src, alt, className = "") {
   return `<img src="${escapeHTML(src)}" alt="${escapeHTML(alt)}" class="${className}" loading="lazy">`;
 }
 
+function countryMarkup(race) {
+  return `<span class="race-country">${imageMarkup(`assets/flags/${race.countryCode}.svg`, "", "country-flag")}${escapeHTML(race.country)}</span>`;
+}
+
 // An accidental missing photo falls back to the bundled placeholder.
 document.addEventListener(
   "error",
   (event) => {
     const img = event.target;
     if (img.tagName !== "IMG" || img.dataset.fallback) return;
+    // Keep the country name if its flag is missing, rather than showing a portrait.
+    if (img.classList.contains("country-flag")) {
+      img.hidden = true;
+      return;
+    }
     img.dataset.fallback = "true";
     img.src =
       img.classList.contains("track-image") || img.closest(".hero-track")
@@ -108,6 +118,7 @@ function renderNextRace() {
       <div class="hero-copy">
         <div class="hero-meta"><span class="tag">Next race</span><span>${race.date.slice(0, 4)} · Round ${pad(race.round)}</span></div>
         <${titleTag} class="hero-title">${escapeHTML(race.name)}</${titleTag}>
+        ${countryMarkup(race)}
         <p class="hero-circuit">${escapeHTML(race.circuit)}<br>${escapeHTML(race.location)}</p>
         <a class="hero-link" href="#calendar">View race calendar</a>
       </div>
@@ -148,7 +159,7 @@ function renderCalendar() {
           return `<article class="race-card">
       <div class="card-top"><span>${race.date.slice(0, 4)} · Round ${pad(race.round)}</span><span class="race-state">${raceTimestamp(race) > Date.now() ? "Upcoming" : "Past"}</span></div>
       ${imageMarkup(race.image, `${race.circuit} — ${race.image.includes("placeholder") ? "track layout placeholder" : "track layout"}`, "track-image")}
-      <div class="card-body"><h3>${escapeHTML(race.name)}</h3><p>${escapeHTML(race.circuit)}<br>${escapeHTML(race.location)}</p><time class="card-date" datetime="${race.date}${race.time ? `T${race.time}` : ""}">${dateText}</time><div class="card-time">${timeText}</div></div>
+      <div class="card-body">${countryMarkup(race)}<h3>${escapeHTML(race.name)}</h3><p>${escapeHTML(race.circuit)}<br>${escapeHTML(race.location)}</p><time class="card-date" datetime="${race.date}${race.time ? `T${race.time}` : ""}">${dateText}</time><div class="card-time">${timeText}</div></div>
     </article>`;
         })
         .join("")
@@ -267,12 +278,83 @@ function renderStandings() {
 }
 
 // Validate both responses before replacing the last successful pair of tables.
+function validateRows(rows, kind) {
+  if (
+    !Array.isArray(rows) ||
+    !rows.length ||
+    rows.some(
+      (row) =>
+        !row ||
+        typeof row.id !== "string" ||
+        !row.id ||
+        !Number.isInteger(row.position) ||
+        row.position < 1 ||
+        !Number.isFinite(row.points) ||
+        !Number.isInteger(row.wins) ||
+        row.wins < 0 ||
+        (kind === "drivers" &&
+          (!Array.isArray(row.teamIds) ||
+            !row.teamIds.length ||
+            row.teamIds.some((id) => typeof id !== "string" || !id))),
+    ) ||
+    new Set(rows.map((row) => row.id)).size !== rows.length ||
+    new Set(rows.map((row) => row.position)).size !== rows.length
+  )
+    throw new Error("Invalid standings rows");
+}
+
+function savedStandings() {
+  const bundled = season === F1_DATA.currentSeason ? F1_DATA.snapshot : null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (
+      !saved ||
+      saved.season !== season ||
+      !Number.isInteger(saved.round) ||
+      saved.round < 1 ||
+      saved.round > races.length ||
+      saved.round < (bundled?.round || 0) ||
+      !Number.isFinite(Date.parse(saved.checked)) ||
+      (bundled && Date.parse(saved.checked) < Date.parse(bundled.checked))
+    )
+      return bundled;
+    validateRows(saved.drivers, "drivers");
+    validateRows(saved.teams, "teams");
+    return saved;
+  } catch {
+    return bundled;
+  }
+}
+
+function standingsStatus(label) {
+  const race = races.find((item) => item.round === results.round);
+  // This is a publication hint, not a claim that a race has finished.
+  const awaiting = races
+    .filter(
+      (item) =>
+        item.round > results.round &&
+        Date.now() > raceTimestamp(item) + 3 * 60 * 60 * 1000,
+    )
+    .at(-1);
+  const checked = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZoneName: "short",
+  }).format(new Date(results.checked));
+  return `${label} · Round ${results.round}${race ? ` (${race.name})` : ""} · Checked ${checked}${awaiting ? ` · Awaiting Round ${awaiting.round} results from Jolpica` : ""}`;
+}
+
 function parseStandings(payload, kind) {
   const list = payload?.MRData?.StandingsTable?.StandingsLists?.[0];
   const key = kind === "drivers" ? "DriverStandings" : "ConstructorStandings";
   if (!list) return null;
   if (
     Number(list.season) !== season ||
+    !Number.isInteger(Number(list.round)) ||
+    Number(list.round) < 1 ||
+    Number(list.round) > races.length ||
     !Array.isArray(list[key]) ||
     !list[key].length
   ) {
@@ -290,19 +372,7 @@ function parseStandings(payload, kind) {
       ? { teamIds: (row.Constructors || []).map((team) => team.constructorId) }
       : {}),
   }));
-  if (
-    rows.some(
-      (row) =>
-        !row.id ||
-        !Number.isInteger(row.position) ||
-        row.position < 1 ||
-        !Number.isFinite(row.points) ||
-        !Number.isInteger(row.wins) ||
-        row.wins < 0,
-    ) ||
-    new Set(rows.map((row) => row.id)).size !== rows.length
-  )
-    throw new Error("Invalid standings rows");
+  validateRows(rows, kind);
   return { round: Number(list.round), rows };
 }
 
@@ -311,7 +381,7 @@ async function fetchStandings(kind, signal) {
     kind === "drivers" ? "driverStandings" : "constructorStandings";
   const response = await fetch(
     `https://api.jolpi.ca/ergast/f1/${season}/${endpoint}/?limit=100`,
-    { signal },
+    { signal, cache: "no-store" },
   );
   if (!response.ok)
     throw new Error(`Standings request failed: ${response.status}`);
@@ -347,20 +417,22 @@ async function refreshStandings() {
       throw new Error("Results are not yet synchronized");
     }
     results = {
+      season,
+      checked: new Date().toISOString(),
       round: drivers.round,
       drivers: drivers.rows,
       teams: teams.rows,
     };
-    const checked = new Intl.DateTimeFormat("en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZoneName: "short",
-    }).format(new Date());
-    statusMessage = `Updated from Jolpica · Round ${results.round} · Checked ${checked}`;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(results));
+    } catch {
+      // Disabled or full storage must not prevent a live update.
+    }
+    statusMessage = standingsStatus("Fetched from Jolpica");
     renderStandings();
   } catch (error) {
     statusMessage = results
-      ? `Update unavailable · Showing ${results.checked ? `saved results from ${results.checked}` : "last successful results"} · Round ${results.round}`
+      ? standingsStatus("Update unavailable — showing saved Jolpica results")
       : "Results unavailable · Placeholder grid only; no positions assigned";
     byId("data-status").textContent = statusMessage;
   } finally {
