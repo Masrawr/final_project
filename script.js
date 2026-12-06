@@ -190,7 +190,7 @@ function tableMarkup(type, rows, preview = false) {
   const driverTable = type === "drivers";
   return `<div class="table-scroll" tabindex="0" role="region" aria-label="${driverTable ? "Driver" : "Team"} standings table">
     <table class="${preview ? "" : "full-table"}">
-      <caption hidden>${season} ${driverTable ? "driver" : "team"} standings — placeholder names</caption>
+      <caption hidden>${season} ${driverTable ? "driver" : "team"} standings</caption>
       <thead><tr><th scope="col">Pos</th><th scope="col">${driverTable ? "Driver" : "Team"}</th>${!preview && driverTable ? '<th scope="col">Teams represented</th>' : ""}${!preview ? '<th scope="col">Wins</th>' : ""}<th scope="col">Pts</th></tr></thead>
       <tbody>${rows
         .map(
@@ -233,13 +233,28 @@ function renderStandings() {
       .join("")}</div>`;
     return;
   }
+  // Substitute drivers also appear in championship results. Their names and
+  // photos are filled in here; anyone not listed keeps the placeholder label.
+  const extraDriverInfo = {
+    tsunoda: { name: "Yuki Tsunoda", image: "assets/drivers/tsunoda.webp" },
+    ryo_hirakawa: {
+      name: "Ryo Hirakawa",
+      image: "assets/drivers/ryo_hirakawa.webp",
+    },
+    rafael_camara: {
+      name: "Rafael Camara",
+      image: "assets/drivers/rafael_camara.webp",
+    },
+  };
   const extras = (results?.drivers || [])
     .filter((row) => !F1_DATA.drivers.some((driver) => driver.id === row.id))
     .sort((a, b) => a.id.localeCompare(b.id))
     .map((row, index) => ({
       ...row,
-      name: `Additional driver ${pad(index + 1)}`,
-      image: "assets/driver-placeholder.svg",
+      name:
+        extraDriverInfo[row.id]?.name || `Additional driver ${pad(index + 1)}`,
+      image:
+        extraDriverInfo[row.id]?.image || "assets/driver-placeholder.svg",
     }))
     .sort((a, b) => a.position - b.position);
   byId("standings-content").innerHTML = `
