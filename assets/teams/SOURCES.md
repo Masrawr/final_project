@@ -2,7 +2,7 @@
 
 Downloaded 6 December 2026 from Formula 1’s official media CDN. These are original vector SVGs, not enlarged raster images. Full-color variants are displayed on a white backing to preserve brand colors and dark details. Logos remain the property of their respective owners.
 
-The roster points to the color SVGs below; the previous WebP files and white SVG alternatives are retained.
+The roster uses the color SVGs below. Unused WebP logos and white SVG alternatives have been removed.
 
 | Local file | Official source |
 | --- | --- |
