@@ -207,7 +207,7 @@ function tableMarkup(type, rows, preview = false) {
         .map(
           (row) => `<tr>
         <td class="position">${row.position ?? "—"}</td>
-        <td><div class="identity ${driverTable ? "" : "team-identity"}">${imageMarkup(row.image, "")}<strong>${escapeHTML(row.name)}</strong></div></td>
+        <td><div class="identity ${driverTable ? "driver-identity" : "team-identity"}">${driverTable ? `<span class="driver-portrait">${imageMarkup(row.image, "")}</span>` : imageMarkup(row.image, "")}<strong>${escapeHTML(row.name)}</strong></div></td>
         ${
           !preview && driverTable
             ? `<td>${row.teamIds

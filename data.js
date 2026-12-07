@@ -9,57 +9,57 @@ const F1_DATA = {
     {
       id: "mclaren",
       name: "McLaren",
-      image: "assets/teams/mclaren-logo.webp",
+      image: "assets/teams/mclaren-logo-color.svg",
     },
     {
       id: "mercedes",
       name: "Mercedes",
-      image: "assets/teams/mercedes-logo.webp",
+      image: "assets/teams/mercedes-logo-color.svg",
     },
     {
       id: "ferrari",
       name: "Ferrari",
-      image: "assets/teams/ferrari-logo.webp",
+      image: "assets/teams/ferrari-logo-color.svg",
     },
     {
       id: "red_bull",
       name: "Red Bull Racing",
-      image: "assets/teams/red_bull-logo.webp",
+      image: "assets/teams/red_bull-logo-color.svg",
     },
     {
       id: "williams",
       name: "Williams",
-      image: "assets/teams/williams-logo.webp",
+      image: "assets/teams/williams-logo-color.svg",
     },
     {
       id: "rb",
       name: "RB",
-      image: "assets/teams/rb-logo.webp",
+      image: "assets/teams/rb-logo-color.svg",
     },
     {
       id: "aston_martin",
       name: "Aston Martin",
-      image: "assets/teams/aston_martin-logo.webp",
+      image: "assets/teams/aston_martin-logo-color.svg",
     },
     {
       id: "haas",
       name: "Haas",
-      image: "assets/teams/haas-logo.webp",
+      image: "assets/teams/haas-logo-color.svg",
     },
     {
       id: "audi",
       name: "Audi",
-      image: "assets/teams/audi-logo.webp",
+      image: "assets/teams/audi-logo-color.svg",
     },
     {
       id: "alpine",
       name: "Alpine",
-      image: "assets/teams/alpine-logo.webp",
+      image: "assets/teams/alpine-logo-color.svg",
     },
     {
       id: "cadillac",
       name: "Cadillac",
-      image: "assets/teams/cadillac-logo.webp",
+      image: "assets/teams/cadillac-logo-color.svg",
     },
   ],
   drivers: [
