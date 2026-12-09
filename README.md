@@ -20,7 +20,7 @@ There is no installation, build command, API key, or framework. Opening `index.h
 | --------------------- | --------------------------------------------------------------------------------------------------------- |
 | `index.html`          | Next race first, countdown, season links, top five drivers and teams, and the next three scheduled races. |
 | `current-season.html` | 2026 calendar, 22 main driver entries, 11 teams, and additional season participants.                      |
-| `2027-season.html`    | 2027 calendar, 22 placeholder drivers, and 11 placeholder teams.                                          |
+| `2027-season.html`    | 2027 calendar, 22 drivers (confirmed lineup), and 11 teams.                                          |
 
 - Driver portraits, team logos, and circuit layout images have local SVG placeholders.
 - Driver and team views use buttons. All 22 main drivers or all 11 teams appear in their respective full tables.
@@ -64,7 +64,7 @@ Edit `drivers` and `teams` near the top of **`data.js`**. Each object has a stab
 
 **Keep the IDs unchanged when editing display names.** IDs match live results to the correct row even when rankings change. Do not name or map images by championship position. Driver photos and team logos share a 48px square size (`--identity-size` in `style.css`) and matching row spacing. Driver photos sit inside a clipped `.driver-portrait` frame, with a top-centered 1.65× zoom for a tighter face crop. Adjust that scale to change the zoom; the original photos stay intact. Team logos remain centered and use `object-fit: contain`. All 11 teams now use official full-color SVG logos in `assets/teams/*-logo-color.svg` for sharp edges. A white backing keeps dark logo details visible on the dark site without changing brand colors. Their source URLs are recorded in `assets/teams/SOURCES.md`. Unused WebP logos and white SVG alternatives have been removed. Missing images fall back to a bundled placeholder.
 
-The shared roster currently uses 2026 API IDs with placeholder display names on both seasons. It is **not a confirmed 2027 lineup**. Update the roster mappings when the 2027 lineup is verified. A future lineup change may require separate per-season rosters. Extra API participants are shown separately so their results are not silently discarded.
+The shared roster currently uses 2026 API IDs with placeholder display names on both seasons. The 2027 lineup is now confirmed: the only change from 2026 is Haas — Rafael Camara replaces Esteban Ocon. A future lineup change may require separate per-season rosters. Extra API participants are shown separately so their results are not silently discarded.
 
 ## Add track layouts and edit the calendar
 
