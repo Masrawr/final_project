@@ -171,8 +171,22 @@ function teamIdentity(id) {
   return team || { name: "Team TBC", image: "assets/team-placeholder.svg" };
 }
 
+// Confirmed 2027 grid: the only change from 2026 is Haas — Rafael Camara replaces Esteban Ocon.
+const GRID_2027 = {
+  ocon: {
+    id: "rafael_camara",
+    name: "Rafael Camara",
+    teamId: "haas",
+    image: "assets/drivers/rafael_camara.webp",
+  },
+};
+
+function seasonDrivers() {
+  if (season !== 2027) return F1_DATA.drivers;
+  return F1_DATA.drivers.map((driver) => GRID_2027[driver.id] || driver);
+}
 function driverRows() {
-  const rows = F1_DATA.drivers.map((driver) => ({
+  const rows = seasonDrivers().map((driver) => ({
     ...driver,
     position: null,
     points: results ? null : 0,
