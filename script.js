@@ -185,6 +185,7 @@ function seasonDrivers() {
   if (season !== 2027) return F1_DATA.drivers;
   return F1_DATA.drivers.map((driver) => GRID_2027[driver.id] || driver);
 }
+
 function driverRows() {
   const rows = seasonDrivers().map((driver) => ({
     ...driver,
