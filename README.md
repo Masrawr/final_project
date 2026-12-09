@@ -137,4 +137,4 @@ Member and Completed work
 
 1. Masroor Jehangiri: Created base files, outline of the page, information system and updated tracking for race timings and points. 
 
-2. -----  : 
+2. Kero Youssef: Added real driver and team names, driver photos, team logos, and track layouts; fixed the substitute driver display.
