@@ -1,7 +1,7 @@
 /* EDIT THIS FILE to change names, images, calendars, or the saved results.
    IDs connect placeholders to API results: keep IDs when changing a name.
    Dates with a time are UTC. Dates without a time are circuit-local race dates.
-   The 2027 grid is a placeholder, not a confirmed driver lineup. */
+   The 2027 grid is confirmed; the only change from 2026 is Haas — Rafael Camara replaces Esteban Ocon. */
 const F1_DATA = {
   currentSeason: 2026,
   checked: "2026-11-29",
