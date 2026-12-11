@@ -1,0 +1,186 @@
+{
+  "drivers": [
+    {
+      "id": "norris",
+      "name": "Lando Norris",
+      "image": "assets/drivers/norris.webp"
+    },
+    {
+      "id": "piastri",
+      "name": "Oscar Piastri",
+      "image": "assets/drivers/piastri.webp"
+    },
+    {
+      "id": "russell",
+      "name": "George Russell",
+      "image": "assets/drivers/russell.webp"
+    },
+    {
+      "id": "antonelli",
+      "name": "Andrea Kimi Antonelli",
+      "image": "assets/drivers/antonelli.webp"
+    },
+    {
+      "id": "leclerc",
+      "name": "Charles Leclerc",
+      "image": "assets/drivers/leclerc.webp"
+    },
+    {
+      "id": "hamilton",
+      "name": "Lewis Hamilton",
+      "image": "assets/drivers/hamilton.webp"
+    },
+    {
+      "id": "max_verstappen",
+      "name": "Max Verstappen",
+      "image": "assets/drivers/max_verstappen.webp"
+    },
+    {
+      "id": "hadjar",
+      "name": "Isack Hadjar",
+      "image": "assets/drivers/hadjar.webp"
+    },
+    {
+      "id": "albon",
+      "name": "Alexander Albon",
+      "image": "assets/drivers/albon.webp"
+    },
+    {
+      "id": "sainz",
+      "name": "Carlos Sainz",
+      "image": "assets/drivers/sainz.webp"
+    },
+    {
+      "id": "lawson",
+      "name": "Liam Lawson",
+      "image": "assets/drivers/lawson.webp"
+    },
+    {
+      "id": "arvid_lindblad",
+      "name": "Arvid Lindblad",
+      "image": "assets/drivers/arvid_lindblad.webp"
+    },
+    {
+      "id": "alonso",
+      "name": "Fernando Alonso",
+      "image": "assets/drivers/alonso.webp"
+    },
+    {
+      "id": "stroll",
+      "name": "Lance Stroll",
+      "image": "assets/drivers/stroll.webp"
+    },
+    {
+      "id": "ocon",
+      "name": "Esteban Ocon",
+      "image": "assets/drivers/ocon.webp"
+    },
+    {
+      "id": "bearman",
+      "name": "Oliver Bearman",
+      "image": "assets/drivers/bearman.webp"
+    },
+    {
+      "id": "hulkenberg",
+      "name": "Nico Hülkenberg",
+      "image": "assets/drivers/hulkenberg.webp"
+    },
+    {
+      "id": "bortoleto",
+      "name": "Gabriel Bortoleto",
+      "image": "assets/drivers/bortoleto.webp"
+    },
+    {
+      "id": "gasly",
+      "name": "Pierre Gasly",
+      "image": "assets/drivers/gasly.webp"
+    },
+    {
+      "id": "colapinto",
+      "name": "Franco Colapinto",
+      "image": "assets/drivers/colapinto.webp"
+    },
+    {
+      "id": "bottas",
+      "name": "Valtteri Bottas",
+      "image": "assets/drivers/bottas.webp"
+    },
+    {
+      "id": "perez",
+      "name": "Sergio Pérez",
+      "image": "assets/drivers/perez.webp"
+    },
+    {
+      "id": "tsunoda",
+      "name": "Yuki Tsunoda",
+      "image": "assets/drivers/tsunoda.webp"
+    },
+    {
+      "id": "ryo_hirakawa",
+      "name": "Ryo Hirakawa",
+      "image": "assets/drivers/ryo_hirakawa.webp"
+    },
+    {
+      "id": "rafael_camara",
+      "name": "Rafael Camara",
+      "image": "assets/drivers/rafael_camara.webp"
+    }
+  ],
+  "teams": [
+    {
+      "id": "mclaren",
+      "name": "McLaren",
+      "image": "assets/teams/mclaren-logo-color.svg"
+    },
+    {
+      "id": "mercedes",
+      "name": "Mercedes",
+      "image": "assets/teams/mercedes-logo-color.svg"
+    },
+    {
+      "id": "ferrari",
+      "name": "Ferrari",
+      "image": "assets/teams/ferrari-logo-color.svg"
+    },
+    {
+      "id": "red_bull",
+      "name": "Red Bull Racing",
+      "image": "assets/teams/red_bull-logo-color.svg"
+    },
+    {
+      "id": "williams",
+      "name": "Williams",
+      "image": "assets/teams/williams-logo-color.svg"
+    },
+    {
+      "id": "rb",
+      "name": "RB",
+      "image": "assets/teams/rb-logo-color.svg"
+    },
+    {
+      "id": "aston_martin",
+      "name": "Aston Martin",
+      "image": "assets/teams/aston_martin-logo-color.svg"
+    },
+    {
+      "id": "haas",
+      "name": "Haas",
+      "image": "assets/teams/haas-logo-color.svg"
+    },
+    {
+      "id": "audi",
+      "name": "Audi",
+      "image": "assets/teams/audi-logo-color.svg"
+    },
+    {
+      "id": "alpine",
+      "name": "Alpine",
+      "image": "assets/teams/alpine-logo-color.svg"
+    },
+    {
+      "id": "cadillac",
+      "name": "Cadillac",
+      "image": "assets/teams/cadillac-logo-color.svg"
+    }
+  ]
+}

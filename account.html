@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sign in to F1 Info and save your favorite drivers and teams." />
+    <title>My Account | F1 Info</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="account.js" defer></script>
+  </head>
+  <body data-page="account">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="F1 Info home"><span class="brand-mark">F1</span> INFO</a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html">Overview</a>
+          <a href="current-season.html">Current Season</a>
+          <a href="2027-season.html">2027 Season</a>
+          <a href="account.html" aria-current="page" data-account-link>My Account</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <div class="page-heading">
+        <p class="eyebrow">Your F1</p>
+        <h1>My Account</h1>
+        <p>Keep your favorite drivers and teams together, across both seasons.</p>
+      </div>
+      <noscript><p class="notice">Enable JavaScript to sign in and manage your favorites.</p></noscript>
+      <p id="account-status" class="account-status" role="status" aria-live="polite">Connecting to your account…</p>
+      <section id="auth-panel" class="auth-panel" aria-labelledby="auth-title" hidden>
+        <div class="auth-intro">
+          <p class="eyebrow">Drivers &amp; teams</p>
+          <h2>Save your favorites</h2>
+          <p>Create an account to keep your picks. Sign in again on any device using this website to find them here.</p>
+          <a href="current-season.html#standings">Explore the standings →</a>
+        </div>
+        <div class="auth-fields">
+          <div class="standings-switch" role="group" aria-label="Account action">
+            <button type="button" data-auth-mode="login" aria-pressed="true">Sign in</button>
+            <button type="button" data-auth-mode="register" aria-pressed="false">Create account</button>
+          </div>
+          <h2 id="auth-title">Sign in</h2>
+          <form id="auth-form">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" aria-describedby="username-help" />
+            <p id="username-help" class="source-note">3–30 letters, numbers, or underscores. Usernames are not case-sensitive.</p>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128" aria-describedby="password-help" />
+            <p id="password-help" class="source-note">10–128 characters.</p>
+            <div id="confirm-field" hidden>
+              <label for="confirm-password">Confirm password</label>
+              <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" disabled />
+            </div>
+            <button class="button primary-button" id="auth-submit" type="submit">Sign in</button>
+          </form>
+        </div>
+      </section>
+      <div id="profile-panel" hidden>
+        <section class="account-summary" aria-labelledby="profile-title">
+          <div><p class="eyebrow">Signed in</p><h2 id="profile-title"></h2><p>Your picks are saved to your account.</p></div>
+          <button type="button" class="button" id="logout-button">Sign out</button>
+        </section>
+        <section class="section" aria-labelledby="saved-title">
+          <div class="section-heading"><h2 id="saved-title">My favorites</h2><span id="favorite-count" class="source-note"></span></div>
+          <div class="saved-columns">
+            <div class="favorite-panel"><h3>Drivers</h3><div id="saved-drivers" class="saved-list"></div></div>
+            <div class="favorite-panel"><h3>Teams</h3><div id="saved-teams" class="saved-list"></div></div>
+          </div>
+        </section>
+        <section class="section" aria-labelledby="choose-drivers-title">
+          <div class="section-heading"><div><p class="eyebrow">2026 &amp; 2027 roster</p><h2 id="choose-drivers-title">Choose your drivers</h2></div></div>
+          <p class="source-note">Pick as many as you like. Includes additional season participants.</p>
+          <div id="driver-picker" class="favorite-grid"></div>
+        </section>
+        <section class="section" aria-labelledby="choose-teams-title">
+          <div class="section-heading"><h2 id="choose-teams-title">Choose your teams</h2></div>
+          <div id="team-picker" class="favorite-grid"></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><div class="container footer-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">F1</span> INFO</a>
+      <p>Web Development Class Project · Unofficial F1 information website</p>
+      <a href="#main">Back to top</a>
+    </div></footer>
+  </body>
+</html>

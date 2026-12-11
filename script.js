@@ -217,7 +217,7 @@ function tableMarkup(type, rows, preview = false) {
   return `<div class="table-scroll" tabindex="0" role="region" aria-label="${driverTable ? "Driver" : "Team"} standings table">
     <table class="${preview ? "" : "full-table"}">
       <caption hidden>${season} ${driverTable ? "driver" : "team"} standings</caption>
-      <thead><tr><th scope="col">Pos</th><th scope="col">${driverTable ? "Driver" : "Team"}</th>${!preview && driverTable ? '<th scope="col">Teams represented</th>' : ""}${!preview ? '<th scope="col">Wins</th>' : ""}<th scope="col">Pts</th></tr></thead>
+      <thead><tr><th scope="col">Pos</th><th scope="col">${driverTable ? "Driver" : "Team"}</th>${!preview && driverTable ? '<th scope="col">Teams represented</th>' : ""}${!preview ? '<th scope="col">Wins</th>' : ""}<th scope="col">Pts</th><th scope="col"><span class="sr-only">Favorite</span><span aria-hidden="true">★</span></th></tr></thead>
       <tbody>${rows
         .map(
           (row) => `<tr>
@@ -233,7 +233,7 @@ function tableMarkup(type, rows, preview = false) {
                 .join("")}</td>`
             : ""
         }
-        ${!preview ? `<td>${row.wins ?? "—"}</td>` : ""}<td>${row.points ?? "—"}</td>
+        ${!preview ? `<td>${row.wins ?? "—"}</td>` : ""}<td>${row.points ?? "—"}</td><td>${window.F1Account.favoriteMarkup(type, row.id, row.name)}</td>
       </tr>`,
         )
         .join("")}</tbody>
@@ -257,6 +257,7 @@ function renderStandings() {
       <a class="table-footer" href="current-season.html?standings=${type}#standings">View all ${type === "drivers" ? "22 drivers" : "11 teams"}</a></div>`,
       )
       .join("")}</div>`;
+    window.F1Account.syncButtons();
     return;
   }
   // Substitute drivers also appear in championship results. Their names and
@@ -290,6 +291,7 @@ function renderStandings() {
     </div>
     <div class="table-panel">${tableMarkup(standingsView, standingsView === "drivers" ? drivers : teams)}</div>
     ${standingsView === "drivers" && extras.length ? `<details class="additional-drivers"><summary>Additional season participants (${extras.length})</summary><p class="source-note">Substitute drivers also appear in championship results. Position numbers above retain the official ranking.</p><div class="table-panel">${tableMarkup("drivers", extras)}</div></details>` : ""}`;
+  window.F1Account.syncButtons();
 }
 
 // Validate both responses before replacing the last successful pair of tables.

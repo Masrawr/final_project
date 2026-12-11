@@ -11,6 +11,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
     <script src="data.js" defer></script>
+    <script src="account.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body data-season="2027" data-page="season">
@@ -24,6 +25,7 @@
           <a href="index.html">Overview</a
           ><a href="current-season.html">Current Season</a
           ><a href="2027-season.html" aria-current="page">2027 Season</a>
+          <a href="account.html" data-account-link>My Account</a>
         </nav>
       </div>
     </header>
@@ -73,6 +75,7 @@
           <span id="data-status" role="status">Loading standings…</span
           ><span>Names and images from formula1.com.</span>
         </div>
+        <p id="account-status" class="account-status" role="status" aria-live="polite">Checking account…</p>
         <div id="standings-content"></div>
         <p class="source-note">
           Results:

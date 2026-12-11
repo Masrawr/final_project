@@ -1,18 +1,25 @@
 # F1 Info — Web Development Final Project
 
-A responsive Formula 1 information website built with HTML, CSS, and JavaScript. The design uses red, black, and white, large headings, and direct navigation without slogans.
+A responsive Formula 1 information website built with HTML, CSS, and JavaScript, plus a Python/Flask backend and SQLite database for accounts and favorites. The design uses red, black, and white, large headings, and direct navigation without slogans.
 
 ## Run the website
 
-Open this folder in VS Code and use **Live Server** on `index.html`, or run:
+Use **Python 3.10 or newer**. From this project folder, install the backend once:
 
 ```sh
-python3 -m http.server 5500 --bind 127.0.0.1
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
 ```
 
-Visit `http://127.0.0.1:5500`. Stop the server with `Ctrl+C`.
+On Windows, use `py -m venv .venv`, then `.venv\Scripts\activate` in Command Prompt, followed by the same `python` commands above.
 
-There is no installation, build command, API key, or framework. Opening `index.html` directly also displays the bundled data, but a local server is recommended for API requests. Internet access is needed for updated standings. The project is local; it has not been published.
+Visit **http://127.0.0.1:5500**. Stop the server with `Ctrl+C`. For later runs, activate `.venv` and run `python app.py`. If port 5500 is occupied, stop the old Live Server or set a different `PORT` environment variable.
+
+The first start creates `instance/f1.sqlite3` and loads the driver/team catalog automatically. No database account, cloud service, API key, or frontend build is needed. Registration and favorites work offline once Python dependencies are installed. Updated standings still need internet access.
+
+**Use the Python server for the full project.** VS Code Live Server, `python -m http.server`, and opening HTML files directly only serve the static pages; they cannot run account/database requests. The site displays an explanation when its account API is unavailable. The project has not been deployed.
 
 ## Pages and features
 
@@ -21,7 +28,11 @@ There is no installation, build command, API key, or framework. Opening `index.h
 | `index.html`          | Next race first, countdown, season links, top five drivers and teams, and the next three scheduled races. |
 | `current-season.html` | 2026 calendar, 22 main driver entries, 11 teams, and additional season participants.                      |
 | `2027-season.html`    | 2027 calendar, 22 drivers (confirmed lineup), and 11 teams.                                          |
+| `account.html`       | Register, sign in/out, and manage saved favorite drivers and teams. |
 
+- Create an account with a unique username and a password; no demo credentials are included.
+- Star drivers and teams in any standings table, or choose them on **My Account / My Favorites**. Guests are taken to sign in and returned to their standings page.
+- Favorites belong to the signed-in user, persist through reloads and server restarts, and can be removed by clicking the star again. The same driver/team favorite applies across seasons.
 - Driver portraits, team logos, and circuit layout images have local SVG placeholders.
 - Driver and team views use buttons. All 22 main drivers or all 11 teams appear in their respective full tables.
 - Race search matches race name, circuit, or location. Filters show all, upcoming, or past races.
@@ -37,10 +48,15 @@ There is no installation, build command, API key, or framework. Opening `index.h
 | `style.css`                                             | Shared colors, typography, layout, tables, cards, and responsive breakpoints.                            |
 | `data.js`                                               | Editable names and image paths, calendars, API identity mappings, and the dated 2026 standings snapshot. |
 | `script.js`                                             | Rendering, countdown, filters, time zones, standings API requests, validation, and error handling.       |
+| `account.html`, `account.js`                             | Account forms, session checks, favorite buttons, saved lists, and API error messages. |
+| `app.py`, `requirements.txt`                             | Flask server, authentication, session cookies, validated API routes, and Python dependency. |
+| `schema.sql`, `catalog.json`                             | Database tables, relationships, constraints, and editable driver/team seed data. |
+| `instance/f1.sqlite3`                                    | Generated local database; private and excluded from Git. |
+| `DATABASE.md`, `tests/`                                  | Database explanation, presentation queries, and automated checks. |
 | `assets/`                                               | Bundled SVG placeholders and favicon. Subfolders are reserved for your own pictures.                     |
 | `README.md`                                             | Setup, editing instructions, presentation notes, and verification limits.                                |
 
-Each HTML page loads `data.js` first and then `script.js`, both with `defer`. Its body has `data-season` and `data-page` attributes. JavaScript reads these to reuse the same rendering functions across all three pages. CSS Grid handles the main layout; media queries adjust it for smaller screens.
+The three race pages load `data.js`, `account.js`, and `script.js` in that order with `defer`. Their bodies have `data-season` and `data-page` attributes. The account page only needs `account.js`. CSS Grid handles the main layout; media queries adjust it for smaller screens.
 
 JavaScript is required for the race cards and standings. If it is disabled, navigation and links to the official calendar and results remain available with an explanation.
 
@@ -62,7 +78,7 @@ Edit `drivers` and `teams` near the top of **`data.js`**. Each object has a stab
 3. Replace the placeholder `name` when ready.
 4. Put team logos in `assets/teams/` and update the corresponding team objects in the same way.
 
-**Keep the IDs unchanged when editing display names.** IDs match live results to the correct row even when rankings change. Do not name or map images by championship position. Driver photos and team logos share a 48px square size (`--identity-size` in `style.css`) and matching row spacing. Driver photos sit inside a clipped `.driver-portrait` frame, with a top-centered 1.65× zoom for a tighter face crop. Adjust that scale to change the zoom; the original photos stay intact. Team logos remain centered and use `object-fit: contain`. All 11 teams now use official full-color SVG logos in `assets/teams/*-logo-color.svg` for sharp edges. A white backing keeps dark logo details visible on the dark site without changing brand colors. Their source URLs are recorded in `assets/teams/SOURCES.md`. Unused WebP logos and white SVG alternatives have been removed. Missing images fall back to a bundled placeholder.
+**Keep the IDs unchanged when editing display names.** IDs match live results and stored favorites to the correct person/team even when rankings change. Update the corresponding name/image in `catalog.json` as well, then restart the Python server to update the account catalog without deleting favorites. A new participant must be added to the catalog before it can be favorited. Do not name or map images by championship position. Driver photos and team logos share a 48px square size (`--identity-size` in `style.css`) and matching row spacing. Driver photos sit inside a clipped `.driver-portrait` frame, with a top-centered 1.65× zoom for a tighter face crop. Adjust that scale to change the zoom; the original photos stay intact. Team logos remain centered and use `object-fit: contain`. All 11 teams now use official full-color SVG logos in `assets/teams/*-logo-color.svg` for sharp edges. A white backing keeps dark logo details visible on the dark site without changing brand colors. Their source URLs are recorded in `assets/teams/SOURCES.md`. Unused WebP logos and white SVG alternatives have been removed. Missing images fall back to a bundled placeholder.
 
 The shared roster currently uses 2026 API IDs with placeholder display names on both seasons. The 2027 lineup is now confirmed: the only change from 2026 is Haas — Rafael Camara replaces Esteban Ocon. A future lineup change may require separate per-season rosters. Extra API participants are shown separately so their results are not silently discarded.
 
@@ -94,7 +110,39 @@ The year comes from the page. **Refresh standings** requests another update, wit
 
 These are published championship standings, not live lap timing. Results become available according to the provider's update schedule. Displayed names and images stay editable; ranks, points, and wins come from the provider. The status names the included round and race. If a later scheduled race started more than three hours ago, it says that the site is awaiting that round from Jolpica; this is a publication hint, not live confirmation that the race finished. Links to the official driver and team standings are provided because provider corrections can lag.
 
-A **6 December 2026, round 23 (Abu Dhabi)** Jolpica snapshot is bundled for presentation reliability. The status distinguishes saved results, successfully fetched results, and failed updates. Successful paired updates are saved in `localStorage` separately for each season and reused on reload after validation. A failure retains the last usable results. If browser storage is unavailable, live updates still work and the bundled snapshot remains the reload fallback. API availability, browser CORS rules, rate limits, and connectivity can affect updates. There is no background server or stored account data.
+A **6 December 2026, round 23 (Abu Dhabi)** Jolpica snapshot is bundled for presentation reliability. The status distinguishes saved results, successfully fetched results, and failed updates. Successful paired updates are saved in `localStorage` separately for each season and reused on reload after validation. A failure retains the last usable results. If browser storage is unavailable, live updates still work and the bundled snapshot remains the reload fallback. API availability, browser CORS rules, rate limits, and connectivity can affect updates. This standings cache is separate from the SQLite database: accounts and favorites are stored on the server, never in localStorage.
+
+## Accounts and database
+
+See [DATABASE.md](DATABASE.md) for the table relationships, API routes, and SQL queries for the class demonstration.
+
+Passwords are salted and hashed with Werkzeug's scrypt helper. The browser receives an opaque `HttpOnly`, `SameSite=Lax` session cookie; the database stores its digest and expiration. Sessions expire after seven days, rotate on sign-in, and are revoked on sign-out. Every write requires a session-specific CSRF token. Foreign keys, composite primary keys, parameterized queries, server-side validation, and per-user queries protect database integrity and account separation. Sign-in/registration attempts are limited to 20 per IP or username per 15 minutes. See the [Werkzeug password helper documentation](https://werkzeug.palletsprojects.com/en/stable/utils/#module-werkzeug.security) and [Flask cookie security guidance](https://flask.palletsprojects.com/en/stable/web-security/#set-cookie-options).
+
+This is a local coursework implementation. It does not include password reset, email verification, or account deletion. To publish it, use a Python-capable host with persistent storage, a production WSGI server, HTTPS, and `F1_COOKIE_SECURE=1`. Static hosting alone cannot run this backend. Keep `instance/` private and back it up if you need to retain accounts; it is ignored by Git and never served by Flask. Do not deploy using Flask's development server.
+
+## Check the database features
+
+With the virtual environment active:
+
+```sh
+python -m unittest discover -s tests -v
+node --check account.js
+node --check script.js
+node --check data.js
+```
+
+The Python tests use temporary databases, so they do not modify your accounts. They cover registration, password hashes, duplicate usernames, login failures, favorites, account isolation, persistence after restarting, session rotation/expiry, logout revocation, CSRF, input validation, request limits, and private-file protection.
+
+An optional frontend integration check uses Node 24+ and jsdom. On macOS/Linux, install the test-only dependency in a temporary folder and run:
+
+```sh
+npm install --prefix /tmp/f1-dom-check jsdom@31.2.0 --no-audit --no-fund
+NODE_PATH=/tmp/f1-dom-check/node_modules node tests/test_frontend.cjs
+```
+
+This starts its own temporary server/database, exercises the actual forms and buttons against the API, and cleans up afterward. No Node packages are needed to run the website itself. The frontend check disables external standings requests and verifies the bundled fallback.
+
+**Verified 11 December 2026:** 16 backend tests and 23 frontend DOM integration checks passed, plus JavaScript/Python syntax and whitespace checks. Registration, sign-in/out, favorites on all three race pages, and persistence were exercised. The browser host was unavailable, so visual desktop/mobile rendering remains unverified.
 
 At the 6 December check, Jolpica and Formula 1 both included Abu Dhabi, but differed on Russell/Norris points and Mercedes/McLaren totals (and consequently third/fourth constructor places). This site consistently shows the Jolpica pair rather than mixing providers. Consult the linked official tables for final classifications.
 
@@ -125,9 +173,11 @@ Verification on 6 December: JavaScript syntax checks and 20 data/rendering/updat
 3. **2026:** switch driver/team tables, explain the 22 main drivers and substitute results, and show the update status.
 4. **Calendar:** search a circuit, use the date filters, and change the time zone.
 5. **2027:** show the full calendar and explain TBC times and unranked placeholder standings.
-6. **Code:** explain the HTML structure, CSS responsive layout, and JavaScript data/rendering separation.
-7. **Editing:** change one `name` or `image` in `data.js` and reload.
-8. **Limitations:** explain the external API dependency, manually maintained calendar, and remaining image work.
+6. **Accounts:** open My Account, create a user, and save a driver and a team. Reload, sign out, and sign back in to show persistence. Create a second account to show its separate favorites.
+7. **Database:** use the joins in `DATABASE.md` to show the rows that store those favorites. Explain primary keys, foreign keys, and why the browser sends requests to Python instead of editing the database directly.
+8. **Code:** explain the HTML/CSS/JavaScript frontend, Flask routes, and SQLite storage. Show `schema.sql` and the automated tests.
+9. **Editing:** change one `name` or `image` in `data.js` and `catalog.json`, restart the server, and reload.
+10. **Limitations:** explain the external standings API, manually maintained calendar, local hosting, and absent password recovery.
 
 ## Team contribution record
 
